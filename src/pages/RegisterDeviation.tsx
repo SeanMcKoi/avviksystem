@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import type { Deviation, SeverityType } from "../types/Deviation";
 import { CATEGORIES } from "../types/Deviation";
+import SpeechCapture from "../components/SpeechCapture";
+import { suggestDeviation } from "../utils/api";
 
 type Props = {
   onRegister: (deviation: Deviation) => void;
@@ -20,7 +22,8 @@ export default function RegisterDeviation({
   const [category, setCategory] = useState("");
   const [severity, setSeverity] = useState<SeverityType>("Middels");
   const [image, setImage] = useState<string | null>(null);
-  const [analyzing, setAnalyzing] = useState(false);
+  const [transcript, setTranscript] = useState("");
+  const [suggesting, setSuggesting] = useState(false);
 
   function resetForm() {
     setTitle("");
@@ -28,7 +31,8 @@ export default function RegisterDeviation({
     setCategory("");
     setSeverity("Middels");
     setImage(null);
-    setAnalyzing(false);
+    setTranscript("");
+    setSuggesting(false);
 
     if (fileRef.current) fileRef.current.value = "";
   }
@@ -78,21 +82,28 @@ export default function RegisterDeviation({
     reader.readAsDataURL(file);
   }
 
-  function analyze() {
-    if (!image || analyzing) return;
+  const canSuggest = Boolean(transcript.trim() || image);
 
-    setAnalyzing(true);
+  async function fillWithAi() {
+    if (!canSuggest || suggesting) return;
 
-    window.setTimeout(() => {
-      setTitle((value) => value || "Mulig avvik observert");
-      setDescription(
-        (value) =>
-          value ||
-          "Et mulig avvik er identifisert. Kontroller og rediger informasjonen før registrering.",
+    setSuggesting(true);
+
+    try {
+      const suggestion = await suggestDeviation({ text: transcript, image });
+
+      setTitle(suggestion.title);
+      setDescription(suggestion.description);
+      setCategory(suggestion.category);
+      setSeverity(suggestion.severity);
+      setNotice("Skjemaet er fylt ut. Se over før du registrerer.");
+    } catch (error) {
+      setNotice(
+        error instanceof Error ? error.message : "Kunne ikke lage forslag.",
       );
-      setCategory((value) => value || "HMS");
-      setAnalyzing(false);
-    }, 1100);
+    } finally {
+      setSuggesting(false);
+    }
   }
 
   function register() {
@@ -126,7 +137,8 @@ export default function RegisterDeviation({
           <p className="eyebrow">NY REGISTRERING</p>
           <h1>Registrer nytt avvik</h1>
           <p className="subheading">
-            Beskriv avviket og legg ved et bilde hvis du har det.
+            Snakk inn avviket, legg ved et bilde hvis du har det, og la AI
+            fylle ut skjemaet.
           </p>
         </div>
       </div>
@@ -134,6 +146,22 @@ export default function RegisterDeviation({
       <section className="panel form-panel">
         <div className="section-title">
           <b className="step-number">1</b>
+          <div>
+            <h2>Snakk inn avviket</h2>
+            <p>Si hva som har skjedd, hvor og hvorfor. Du kan rette teksten.</p>
+          </div>
+        </div>
+
+        <SpeechCapture
+          transcript={transcript}
+          onTranscriptChange={setTranscript}
+          setNotice={setNotice}
+        />
+
+        <div className="form-divider" />
+
+        <div className="section-title">
+          <b className="step-number">2</b>
           <div>
             <h2>Bilde (valgfritt)</h2>
             <p>Legg ved et bilde som dokumentasjon.</p>
@@ -177,25 +205,26 @@ export default function RegisterDeviation({
           </div>
         )}
 
-        {image && (
-          <div className="ai-box">
-            <div>
-              <strong>✧ Simulert bildeforslag</strong>
-              <p>Demofunksjon – dette er ikke en faktisk AI-analyse.</p>
-            </div>
-            <button
-              className="button secondary"
-              disabled={analyzing}
-              onClick={analyze}>
-              {analyzing ? "Analyserer..." : "Foreslå tekst fra bilde"}
-            </button>
+        <div className="ai-box">
+          <div>
+            <strong>✧ Fyll ut skjema med AI</strong>
+            <p>
+              AI lager forslag fra teksten og bildet. Se over før du
+              registrerer.
+            </p>
           </div>
-        )}
+          <button
+            className="button secondary"
+            disabled={!canSuggest || suggesting}
+            onClick={fillWithAi}>
+            {suggesting ? "Lager forslag..." : "Fyll ut skjema"}
+          </button>
+        </div>
 
         <div className="form-divider" />
 
         <div className="section-title">
-          <b className="step-number">2</b>
+          <b className="step-number">3</b>
           <div>
             <h2>Informasjon om avviket</h2>
             <p>Fyll inn detaljene nedenfor.</p>
@@ -256,9 +285,11 @@ export default function RegisterDeviation({
         <div className="privacy-note">
           <strong>Om denne demoen</strong>
           <p>
-            Avvik lagres lokalt i nettleseren din. De sendes ikke til en server
-            eller andre brukere. Demoen har ikke ekte tilgangsstyring eller
-            anonym innrapportering.
+            Avvik lagres lokalt i nettleseren din. Når AI er på, sendes
+            opptaket, teksten og bildet til OpenAI for å lage forslaget.
+            Lydopptaket lagres ikke. Med nettleserens talegjenkjenning kan
+            nettleseren sende lyden til sin egen tjeneste. Demoen har ikke ekte
+            tilgangsstyring eller anonym innrapportering.
           </p>
         </div>
 

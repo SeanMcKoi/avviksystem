@@ -1032,3 +1032,64 @@ td {
     padding: 15px;
   }
 }
+
+.speech-capture {
+  display: grid;
+  gap: 14px;
+}
+
+.speech-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button.record {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: #34435b;
+  border: 1px solid #dce2eb;
+}
+
+.button.record:hover {
+  background: #f5f7fb;
+}
+
+.button.record.recording {
+  background: #fdf0f1;
+  color: #d44d55;
+  border-color: #efc5c7;
+}
+
+.record-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d44d55;
+}
+
+.button.record.recording .record-dot {
+  border-radius: 2px;
+  animation: record-pulse 1s ease-in-out infinite;
+}
+
+@keyframes record-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.speech-status {
+  color: #d44d55;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.speech-mode {
+  margin-left: auto;
+  color: #929caf;
+  font-size: 11px;
+}
