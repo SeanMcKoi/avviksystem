@@ -1,148 +1,91 @@
 import { useState } from "react";
-import Sidebar from "./components/Sidebar";
-import Header from "./components/Header";
-import Dashboard from "./pages/Dashboard";
-import RegisterDeviation from "./pages/RegisterDeviation";
-import DeviationOverview from "./pages/DeviationOverview";
-import DeviationDetails from "./pages/DeviationDetails";
-import type { Deviation, PageType, StatusType } from "./types/Deviation";
-import { loadItems, saveItems } from "./utils/Storage";
-import "./App.css";
+import AvvikSmart from "./AvvikSmart";
+import { PROJECTS, START_DEVIATIONS } from "./data";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import MyDeviations from "./pages/MyDeviations";
+import PlanReview from "./pages/PlanReview";
+import SiteReport from "./pages/SiteReport";
+import type { Deviation, NewDeviation, Page } from "./types";
 
-export default function App() {
-  const [items, setItems] = useState<Deviation[]>(loadItems);
-  const [page, setPage] = useState<PageType>("dashboard");
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [notice, setNotice] = useState("");
+function App() {
+  const [page, setPage] = useState<Page>("login");
+  const [project, setProject] = useState(PROJECTS[0]);
+  const [deviations, setDeviations] = useState<Deviation[]>(START_DEVIATIONS);
+  const [nextNumber, setNextNumber] = useState(142);
+  const [openId, setOpenId] = useState<string>();
 
-  function navigate(nextPage: PageType) {
-    setPage(nextPage);
-    setNotice("");
+  function addDeviations(items: NewDeviation[]) {
+    const created: Deviation[] = items.map((item, i) => ({
+      ...item,
+      id: `AVV-2026-${String(nextNumber + i).padStart(4, "0")}`,
+      status: "Mottatt",
+      comments: [],
+    }));
+
+    setDeviations([...created, ...deviations]);
+    setNextNumber(nextNumber + items.length);
+    return created;
   }
 
-  function save(nextItems: Deviation[]) {
-    const success = saveItems(nextItems);
-    setItems(nextItems);
-
-    if (!success) {
-      setNotice("Lagringen mislyktes. Prøv et mindre bilde.");
-    }
+  function updateDeviation(updated: Deviation) {
+    setDeviations(deviations.map((d) => (d.id === updated.id ? updated : d)));
   }
 
-  function registerDeviation(deviation: Deviation) {
-    save([deviation, ...items]);
-    setNotice("Avviket er registrert!");
-    setPage("overview");
+  const toHub = () => setPage("hub");
+
+  function navigate(next: Page) {
+    setOpenId(undefined);
+    setPage(next);
   }
 
-  function openDetail(id: number) {
-    setSelectedId(id);
-    setNotice("");
-    setPage("detail");
+  function openDeviation(id: string) {
+    setOpenId(id);
+    setPage("list");
   }
 
-  function changeStatus(id: number, status: StatusType) {
-    save(items.map((item) => (item.id === id ? { ...item, status } : item)));
+  switch (page) {
+    case "login":
+      return <Login onLogin={toHub} />;
+    case "site":
+      return (
+        <SiteReport
+          project={project}
+          onSubmit={addDeviations}
+          onOpen={openDeviation}
+          onBack={toHub}
+        />
+      );
+    case "plan":
+      return (
+        <PlanReview
+          project={project}
+          onSubmit={addDeviations}
+          onOpen={openDeviation}
+          onBack={toHub}
+        />
+      );
+    case "list":
+      return (
+        <MyDeviations
+          deviations={deviations}
+          initialOpenId={openId}
+          onUpdate={updateDeviation}
+          onBack={toHub}
+        />
+      );
+    case "avviksmart":
+      return <AvvikSmart onExit={toHub} />;
+    case "hub":
+      return (
+        <Home
+          project={project}
+          onProjectChange={setProject}
+          onNavigate={navigate}
+          onLogout={() => setPage("login")}
+        />
+      );
   }
-
-  function updateDeviation(updatedDeviation: Deviation) {
-    save(
-      items.map((item) =>
-        item.id === updatedDeviation.id ? updatedDeviation : item,
-      ),
-    );
-    setNotice("Avviket er oppdatert!");
-  }
-
-  function deleteDeviation(id: number) {
-    const confirmed = window.confirm(
-      "Er du sikker på at du vil slette dette avviket?",
-    );
-
-    if (!confirmed) return;
-
-    save(items.filter((item) => item.id !== id));
-    setSelectedId(null);
-    setPage("overview");
-    setNotice("Avviket er slettet.");
-  }
-
-  function addComment(id: number, text: string) {
-    const newComment = {
-      id: Date.now(),
-      text,
-      date: new Date().toLocaleString("nb-NO"),
-    };
-
-    save(
-      items.map((item) =>
-        item.id === id
-          ? { ...item, comments: [...item.comments, newComment] }
-          : item,
-      ),
-    );
-
-    setNotice("Kommentaren er lagt til.");
-  }
-
-  const selected = items.find((item) => item.id === selectedId) ?? null;
-
-  return (
-    <div className="app-shell">
-      <Sidebar page={page} navigate={navigate} />
-
-      <main className="main-area">
-        <Header page={page} />
-
-        <div className="page-content">
-          {notice && (
-            <div className="notice" role="status">
-              {notice}
-              <button onClick={() => setNotice("")}>×</button>
-            </div>
-          )}
-
-          {page === "dashboard" && (
-            <Dashboard
-              items={items}
-              navigate={navigate}
-              openDetail={openDetail}
-            />
-          )}
-
-          {page === "register" && (
-            <RegisterDeviation
-              onRegister={registerDeviation}
-              navigateBack={() => navigate("dashboard")}
-              setNotice={setNotice}
-            />
-          )}
-
-          {page === "overview" && (
-            <DeviationOverview
-              items={items}
-              navigate={navigate}
-              openDetail={openDetail}
-              changeStatus={changeStatus}
-            />
-          )}
-
-          {page === "detail" && (
-            <DeviationDetails
-              deviation={selected}
-              navigateBack={() => navigate("overview")}
-              changeStatus={changeStatus}
-              updateDeviation={updateDeviation}
-              deleteDeviation={deleteDeviation}
-              addComment={addComment}
-            />
-          )}
-        </div>
-
-        <footer className="app-footer">
-          AvvikSmart · Prototype / demoversjon
-        </footer>
-      </main>
-    </div>
-  );
 }
+
+export default App;

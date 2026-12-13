@@ -3,9 +3,10 @@ import type { PageType } from "../types/Deviation";
 type Props = {
   page: PageType;
   navigate: (page: PageType) => void;
+  onExit: () => void;
 };
 
-export default function Sidebar({ page, navigate }: Props) {
+export default function Sidebar({ page, navigate, onExit }: Props) {
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -37,6 +38,10 @@ export default function Sidebar({ page, navigate }: Props) {
           }
           onClick={() => navigate("overview")}>
           ☷ <span>Avviksoversikt</span>
+        </button>
+
+        <button className="nav-link" onClick={onExit}>
+          ‹ <span>Tilbake til Turnip</span>
         </button>
       </nav>
 

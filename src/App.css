@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
-:root {
+/* Stilene gjelder bare inne i AvvikSmart, så de ikke endrer Turnip-sidene. */
+:where(.app-shell) {
   font-family: "Inter", sans-serif;
   color: #172033;
   background: #f5f7fb;
@@ -17,18 +18,18 @@ body {
   min-width: 320px;
 }
 
-button,
-input,
-textarea,
-select {
+:where(.app-shell) button,
+:where(.app-shell) input,
+:where(.app-shell) textarea,
+:where(.app-shell) select {
   font: inherit;
 }
 
-button {
+:where(.app-shell) button {
   cursor: pointer;
 }
 
-button:disabled {
+:where(.app-shell) button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -201,7 +202,7 @@ button:disabled {
   margin: 0 0 9px;
 }
 
-h1 {
+:where(.app-shell) h1 {
   font-size: 28px;
   margin: 0;
   letter-spacing: -0.8px;
@@ -331,14 +332,14 @@ h1 {
   overflow-x: auto;
 }
 
-table {
+:where(.app-shell) table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
   white-space: nowrap;
 }
 
-th {
+:where(.app-shell) th {
   color: #8b97a9;
   font-size: 10px;
   font-weight: 600;
@@ -346,7 +347,7 @@ th {
   border-bottom: 1px solid #edf0f4;
 }
 
-td {
+:where(.app-shell) td {
   padding: 15px 12px;
   font-size: 11px;
   border-bottom: 1px solid #f0f2f6;
