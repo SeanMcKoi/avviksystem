@@ -1,23 +1,25 @@
-:root {
-  font-family: Inter, Arial, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@import "tailwindcss";
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100%;
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f4f2ee;
+  --color-primary: #32624e;
+  --color-primary-dark: #223a2e;
+  --color-heading: #243b2f;
+  --color-sage: #94a694;
+  --color-mauve: #be799f;
+  --color-ink: #1a1a1a;
+  --color-panel: #edebe6;
+  --color-line: #d6d3cc;
+  --color-field: #8a8a8a;
+  --shadow-card: 0 2px 6px rgb(0 0 0 / 0.12);
 }
 
 body {
-  min-height: 100vh;
+  @apply bg-paper font-sans text-ink antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
