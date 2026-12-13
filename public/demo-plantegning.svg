@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1200" height="860" fill="#ffffff"/>
+
+  <!-- Aksenett -->
+  <g stroke="#9ca3af" stroke-width="1" stroke-dasharray="14 4 2 4">
+    <path d="M180 56 V680 M420 56 V680 M660 56 V680 M900 56 V680 M1060 56 V680"/>
+    <path d="M86 140 H1090 M86 360 H1090 M86 440 H1090 M86 660 H1090"/>
+  </g>
+  <g fill="#ffffff" stroke="#374151" stroke-width="1.5">
+    <circle cx="180" cy="40" r="16"/><circle cx="420" cy="40" r="16"/><circle cx="660" cy="40" r="16"/>
+    <circle cx="900" cy="40" r="16"/><circle cx="1060" cy="40" r="16"/>
+    <circle cx="70" cy="140" r="16"/><circle cx="70" cy="360" r="16"/><circle cx="70" cy="440" r="16"/><circle cx="70" cy="660" r="16"/>
+  </g>
+  <g fill="#111827" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">
+    <text x="180" y="40">1</text><text x="420" y="40">2</text><text x="660" y="40">3</text>
+    <text x="900" y="40">4</text><text x="1060" y="40">5</text>
+    <text x="70" y="140">A</text><text x="70" y="360">B</text><text x="70" y="440">C</text><text x="70" y="660">D</text>
+  </g>
+
+  <!-- Målkjeder (mm) -->
+  <g stroke="#374151" stroke-width="1">
+    <path d="M180 75 H1060 M180 105 H1060"/>
+    <path d="M175 80 L185 70 M1055 80 L1065 70"/>
+    <path d="M175 110 L185 100 M415 110 L425 100 M655 110 L665 100 M895 110 L905 100 M1055 110 L1065 100"/>
+    <path d="M105 140 V660 M130 140 V660"/>
+    <path d="M100 145 L110 135 M100 665 L110 655"/>
+    <path d="M125 145 L135 135 M125 365 L135 355 M125 445 L135 435 M125 665 L135 655"/>
+  </g>
+  <g fill="#374151" font-size="12" text-anchor="middle">
+    <text x="620" y="70">17600</text>
+    <text x="300" y="100">4800</text><text x="540" y="100">4800</text><text x="780" y="100">4800</text><text x="980" y="100">3200</text>
+    <text transform="translate(100 400) rotate(-90)">10400</text>
+    <text transform="translate(125 250) rotate(-90)">4400</text>
+    <text transform="translate(125 400) rotate(-90)">1600</text>
+    <text transform="translate(125 550) rotate(-90)">4400</text>
+  </g>
+
+  <!-- Yttervegger og innervegger -->
+  <rect x="180" y="140" width="880" height="520" fill="none" stroke="#111827" stroke-width="12"/>
+  <g stroke="#111827" stroke-width="6" fill="none">
+    <path d="M420 140 V360 M660 140 V360"/>
+    <path d="M180 360 H900 M180 440 H900"/>
+    <path d="M420 440 V660"/>
+  </g>
+  <!-- Brannvegg mot trapperom -->
+  <path d="M900 140 V660" stroke="#111827" stroke-width="10"/>
+  <path d="M900 140 V660" stroke="#dc2626" stroke-width="2" stroke-dasharray="10 6" transform="translate(12 0)"/>
+  <text transform="translate(926 560) rotate(-90)" fill="#dc2626" font-size="12" font-weight="bold">BRANNVEGG EI 60</text>
+
+  <!-- Vinduer -->
+  <g fill="#ffffff" stroke="#111827" stroke-width="1.5">
+    <rect x="260" y="134" width="80" height="12"/>
+    <rect x="500" y="134" width="80" height="12"/>
+    <rect x="730" y="134" width="110" height="12"/>
+    <rect x="520" y="654" width="280" height="12"/>
+    <rect x="174" y="580" width="12" height="50"/>
+  </g>
+  <g stroke="#111827" stroke-width="1">
+    <path d="M260 140 H340 M500 140 H580 M730 140 H840 M520 660 H800 M180 580 V630"/>
+  </g>
+
+  <!-- Dører: åpning, dørblad og slagbue -->
+  <g fill="#ffffff">
+    <rect x="300" y="355" width="60" height="10"/>
+    <rect x="470" y="355" width="60" height="10"/>
+    <rect x="672" y="355" width="60" height="10"/>
+    <rect x="330" y="435" width="60" height="10"/>
+    <rect x="760" y="435" width="70" height="10"/>
+    <rect x="894" y="372" width="12" height="62"/>
+  </g>
+  <g fill="none" stroke="#111827" stroke-width="1.5">
+    <path d="M300 360 V300 M300 300 A60 60 0 0 1 360 360"/>
+    <path d="M470 360 V300 M470 300 A60 60 0 0 1 530 360"/>
+    <path d="M672 360 V300 M672 300 A60 60 0 0 1 732 360"/>
+    <path d="M330 440 V500 M330 500 A60 60 0 0 0 390 440"/>
+    <path d="M760 440 V510 M760 510 A70 70 0 0 0 830 440"/>
+    <path d="M900 372 H962 M962 372 A62 62 0 0 1 900 434"/>
+  </g>
+
+  <!-- Søyler (RIB) -->
+  <g fill="#111827">
+    <rect x="412" y="352" width="16" height="16"/>
+    <rect x="652" y="352" width="16" height="16"/>
+    <rect x="412" y="432" width="16" height="16"/>
+    <rect x="652" y="432" width="16" height="16"/>
+  </g>
+
+  <!-- Teknisk sjakt som smalner av gangen -->
+  <rect x="600" y="363" width="40" height="37" fill="#e5e7eb" stroke="#111827" stroke-width="2"/>
+  <path d="M600 363 L640 400 M640 363 L600 400" stroke="#111827" stroke-width="1"/>
+  <text x="620" y="356" fill="#374151" font-size="11" text-anchor="middle">SJ</text>
+  <g stroke="#2563eb" stroke-width="1">
+    <path d="M620 400 V437 M614 400 H626 M614 437 H626"/>
+  </g>
+  <text x="632" y="424" fill="#2563eb" font-size="11">800</text>
+
+  <!-- Bjelke (RIB) og ventilasjonskanal (RIV) -->
+  <path d="M660 146 V352" stroke="#7c3aed" stroke-width="3" stroke-dasharray="16 5 3 5"/>
+  <text transform="translate(650 300) rotate(-90)" fill="#7c3aed" font-size="11">HEB 240 UK +5,10</text>
+  <path d="M560 230 H894" stroke="#0891b2" stroke-width="5" stroke-dasharray="12 6" fill="none"/>
+  <text x="740" y="220" fill="#0891b2" font-size="11">Ø250 avtrekk UK +5,05 (RIV)</text>
+
+  <!-- Inventar -->
+  <g fill="none" stroke="#6b7280" stroke-width="1.5">
+    <rect x="200" y="590" width="36" height="50" rx="10"/>
+    <rect x="250" y="620" width="60" height="30" rx="4"/>
+    <rect x="335" y="560" width="75" height="90" stroke-dasharray="6 4"/>
+    <rect x="680" y="150" width="200" height="34"/>
+  </g>
+  <text x="372" y="610" fill="#6b7280" font-size="11" text-anchor="middle">Dusj</text>
+
+  <!-- Trapp -->
+  <g stroke="#6b7280" stroke-width="1.5">
+    <path d="M920 430 H1040 M920 455 H1040 M920 480 H1040 M920 505 H1040 M920 530 H1040 M920 555 H1040 M920 580 H1040 M920 605 H1040 M920 630 H1040"/>
+    <path d="M980 640 V440 M972 452 L980 440 L988 452" fill="none"/>
+  </g>
+  <text x="996" y="430" fill="#6b7280" font-size="10">OPP</text>
+
+  <!-- Romnummer, navn og areal -->
+  <g fill="#111827" font-size="15" font-weight="bold" text-anchor="middle">
+    <text x="300" y="235">2.01</text><text x="540" y="235">2.02</text><text x="780" y="285">2.03</text>
+    <text x="250" y="405">2.04</text><text x="290" y="480">2.05</text><text x="660" y="545">2.06</text><text x="980" y="245">2.07</text>
+  </g>
+  <g fill="#374151" font-size="12" text-anchor="middle">
+    <text x="300" y="252">Soverom</text><text x="540" y="252">Soverom</text><text x="780" y="302">Kjøkken</text>
+    <text x="250" y="422">Gang</text><text x="290" y="497">Bad</text><text x="660" y="562">Stue</text><text x="980" y="262">Trapperom</text>
+  </g>
+  <g fill="#6b7280" font-size="11" text-anchor="middle">
+    <text x="300" y="268">10,0 m²</text><text x="540" y="268">10,0 m²</text><text x="780" y="318">10,0 m²</text>
+    <text x="250" y="436">9,6 m²</text><text x="290" y="512">5,8 m²</text><text x="660" y="578">21,1 m²</text><text x="980" y="278">16,6 m²</text>
+  </g>
+
+  <!-- Nordpil -->
+  <g transform="translate(120 770)">
+    <circle r="26" fill="none" stroke="#374151" stroke-width="1.5"/>
+    <path d="M0 -22 L9 14 L0 6 L-9 14 Z" fill="#111827"/>
+    <text y="-32" fill="#111827" font-size="13" font-weight="bold" text-anchor="middle">N</text>
+  </g>
+
+  <!-- Tegningshode -->
+  <g font-size="11" fill="#111827">
+    <rect x="700" y="700" width="480" height="150" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+    <path d="M700 735 H1180 M700 770 H1180 M700 810 H1180 M860 810 V850 M980 810 V850 M1080 810 V850" stroke="#111827" stroke-width="1"/>
+    <text x="712" y="723" font-size="13" font-weight="bold">Turnip AS – demo</text>
+    <text x="1168" y="723" text-anchor="end" fill="#6b7280">Fag: ARK (m/ RIB og RIV)</text>
+    <text x="712" y="757">Prosjekt: Boligblokk Haugen, hus B</text>
+    <text x="712" y="797" font-size="16" font-weight="bold">PLAN 2. ETASJE</text>
+    <text x="712" y="826" fill="#6b7280" font-size="9">TEGNINGSNR</text><text x="712" y="842" font-weight="bold">A-20-102</text>
+    <text x="872" y="826" fill="#6b7280" font-size="9">MÅLESTOKK</text><text x="872" y="842" font-weight="bold">1:100</text>
+    <text x="992" y="826" fill="#6b7280" font-size="9">DATO</text><text x="992" y="842" font-weight="bold">09.12.2026</text>
+    <text x="1092" y="826" fill="#6b7280" font-size="9">REV</text><text x="1092" y="842" font-weight="bold">B</text>
+  </g>
+</svg>

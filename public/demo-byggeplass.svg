@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, sans-serif">
+  <!-- Illustrasjon brukt som demo-bilde: stillas der rekkverket mangler i 3. etasje -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcd3e6"/>
+      <stop offset="1" stop-color="#e7eef3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <rect y="520" width="800" height="80" fill="#8b7d6b"/>
+
+  <!-- Bygg -->
+  <rect x="120" y="110" width="520" height="410" fill="#c9c3b8"/>
+  <g fill="#6b7b8c">
+    <rect x="170" y="160" width="70" height="60"/><rect x="300" y="160" width="70" height="60"/><rect x="430" y="160" width="70" height="60"/><rect x="560" y="160" width="50" height="60"/>
+    <rect x="170" y="290" width="70" height="60"/><rect x="300" y="290" width="70" height="60"/><rect x="430" y="290" width="70" height="60"/><rect x="560" y="290" width="50" height="60"/>
+    <rect x="170" y="420" width="70" height="60"/><rect x="300" y="420" width="70" height="60"/><rect x="430" y="420" width="70" height="60"/>
+  </g>
+
+  <!-- Stillas: stendere -->
+  <g stroke="#9aa3ad" stroke-width="8">
+    <path d="M90 100 V520 M250 100 V520 M410 100 V520 M570 100 V520 M700 100 V520"/>
+  </g>
+  <!-- Plattformer -->
+  <g fill="#b07b3c">
+    <rect x="80" y="250" width="630" height="14"/>
+    <rect x="80" y="380" width="630" height="14"/>
+    <rect x="80" y="120" width="630" height="14"/>
+  </g>
+  <!-- Rekkverk på 1. og 2. etasje -->
+  <g stroke="#e4a11b" stroke-width="6">
+    <path d="M90 340 H700 M90 360 H700"/>
+    <path d="M90 470 H700 M90 490 H700"/>
+  </g>
+  <!-- 3. etasje: rekkverk mangler mellom to stendere -->
+  <g stroke="#e4a11b" stroke-width="6">
+    <path d="M90 210 H250 M90 230 H250 M570 210 H700 M570 230 H700"/>
+  </g>
+  <rect x="255" y="190" width="310" height="60" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="14 8" rx="6"/>
+
+  <!-- Arbeider -->
+  <g transform="translate(330 170)">
+    <circle cx="0" cy="0" r="14" fill="#f1c27d"/>
+    <path d="M-16 -6 A16 14 0 0 1 16 -6 Z" fill="#f59e0b"/>
+    <rect x="-14" y="14" width="28" height="44" rx="6" fill="#f97316"/>
+    <path d="M-8 58 V80 M8 58 V80" stroke="#374151" stroke-width="8"/>
+  </g>
+
+  <rect x="20" y="20" width="250" height="34" rx="6" fill="#000" opacity="0.55"/>
+  <text x="34" y="43" fill="#fff" font-size="16">Demo-bilde · stillas østside</text>
+</svg>
