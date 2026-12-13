@@ -2,6 +2,8 @@ export type StatusType = "Ny" | "Pågår" | "Lukket";
 
 export type SeverityType = "Lav" | "Middels" | "Høy";
 
+export const SEVERITIES: SeverityType[] = ["Lav", "Middels", "Høy"];
+
 export type Comment = {
   id: number;
   text: string;

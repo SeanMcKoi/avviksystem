@@ -1,3 +1,17 @@
+# AvvikSmart
+
+## Kjøre demoen
+
+1. `npm install`
+2. Kopier `.env.example` til `.env` og legg inn `OPENAI_API_KEY`.
+3. Start serveren: `npm run server`
+4. Start appen i et annet vindu: `npm run dev`
+
+Med nøkkel blir tale transkribert av OpenAI, og AI fyller ut skjemaet.
+Uten nøkkel bruker appen nettleserens talegjenkjenning (Chrome, Edge og Safari), og du fyller ut skjemaet selv.
+
+Tester: `npm test`
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
